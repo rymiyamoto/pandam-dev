@@ -25,7 +25,7 @@ $ pnpm preview # http://localhost:8787 ビルドして本番と同じ形で配�
 | かたまりの順番 | `src/pages/index.astro` の部品の行を入れ替える |
 | 色・余白 | `src/styles/global.css` の先頭<br>色は上がライト、下の `@media` がダーク |
 | 写真 | `src/assets/icon.jpeg` を差し替える<br>縮小はビルドがする |
-| リンクのアイコン | `src/data/profile.ts` の `icon` で選ぶ<br>増やすときは `src/assets/icons/` に SVG を置き、`src/data/icons.ts` に足す |
+| リンクのアイコン | `src/data/profile.ts` の `icon` で選ぶ<br>増やすときは `src/assets/icons/` に SVG を置き、`src/data/icons.ts` に足す<br>SVG は単色で `id` の無いものにし、色は直書きせず `currentColor` にする |
 | 主催のロゴ | `src/assets/logos/` に正方形の画像を置き、`src/data/profile.ts` で読み込んで `logo` に渡す |
 | favicon | `public/favicon.ico`<br>写真を替えても変わらないので、別に差し替える |
 | 404 の文言 | `src/pages/404.astro` |

@@ -54,4 +54,10 @@ const { links } = Astro.props;
     text-align: center;
     text-decoration: none;
   }
+
+  /* fill の無い SVG は黒になり、ダークで見えない
+     線だけのアイコンの fill="none" は残す */
+  svg:not([fill]) {
+    fill: currentColor;
+  }
 </style>
