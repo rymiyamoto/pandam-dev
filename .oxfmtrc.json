@@ -2,13 +2,15 @@
   "$schema": "./node_modules/oxfmt/configuration_schema.json",
   // import の宣言を外部・内部の順に並べる
   "sortImports": { "newlinesBetween": false },
-  "overrides": [{ "files": ["*.jsonc"], "options": { "trailingComma": "none" } }],
+  "overrides": [
+    { "files": ["*.jsonc"], "options": { "trailingComma": "none" } },
+    // 行を動かすだけで並べ替えられるよう、配列をなるべく 1 要素 1 行に保つ
+    { "files": ["src/data/profile.ts"], "options": { "printWidth": 80 } }
+  ],
   "ignorePatterns": [
     // pnpm の書く形と食い違いうるので、pnpm の書いたままにする
     "package.json",
     "pnpm-lock.yaml",
-    // 行を動かすだけで並べ替えられるよう、短い配列も 1 要素 1 行のままにする
-    "src/data/profile.ts",
     // 表の幅をいちばん長い行に揃えるので、1 行直すだけで表全体の差分になる
     "*.md",
     "dist/**",
