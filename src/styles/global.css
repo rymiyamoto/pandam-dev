@@ -1,24 +1,24 @@
 :root {
   color-scheme: light dark;
-  --bg: #fff;
+  --bg: #ececf0;
+  --card: #fff;
+  --tile: #f2f2f5;
   --text: #1c1c1e;
   --sub: #66666b;
-  --button-bg: #1c1c1e;
-  --button-text: #fff;
 
   --page-width: 480px;
-  --page-padding: 48px 24px 64px;
-  --gap-section: 44px;
+  --page-padding: 40px 24px;
+  --gap-section: 32px;
   --gap-item: 12px;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #161618;
+    --bg: #0e0e10;
+    --card: #1a1a1d;
+    --tile: #2a2a2e;
     --text: #ececee;
     --sub: #a0a0a6;
-    --button-bg: #ececee;
-    --button-text: #161618;
   }
 }
 
@@ -28,7 +28,7 @@
 }
 
 body {
-  background: var(--bg);
+  background: var(--card);
   color: var(--text);
   font-family: system-ui, sans-serif;
   line-height: 1.7;
@@ -43,6 +43,19 @@ main {
   max-width: var(--page-width);
   margin: 0 auto;
   padding: var(--page-padding);
+}
+
+/* スマホは画面いっぱいをカードにし、広い画面では背景から浮かせる */
+@media (min-width: 600px) {
+  body {
+    background: var(--bg);
+  }
+
+  main {
+    margin: 48px auto;
+    border-radius: 28px;
+    background: var(--card);
+  }
 }
 
 h1 {

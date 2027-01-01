@@ -24,6 +24,7 @@ $ pnpm preview # http://localhost:8787 ビルドして本番と同じ形で配�
 | 文言・リンク | `src/data/profile.ts`<br>足す・消す・並べ替えるは配列の行を動かすだけ |
 | かたまりの順番 | `src/pages/index.astro` の部品の行を入れ替える |
 | 色・余白 | `src/styles/global.css` の先頭<br>色は上がライト、下の `@media` がダーク |
-| アイコン | `src/assets/icon.jpeg` を差し替える<br>縮小はビルドがする |
-| favicon | `public/favicon.ico`<br>アイコンを替えても変わらないので、別に差し替える |
+| 写真 | `src/assets/icon.jpeg` を差し替える<br>縮小はビルドがする |
+| リンクのアイコン | `src/data/profile.ts` の `icon` で選ぶ<br>増やすときは `src/assets/icons/` に SVG を置き、`src/data/icons.ts` に足す |
+| favicon | `public/favicon.ico`<br>写真を替えても変わらないので、別に差し替える |
 | 404 の文言 | `src/pages/404.astro` |

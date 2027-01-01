@@ -1,11 +1,26 @@
+import type { IconName } from "./icons";
+
 export type Link = {
   label: string;
   href: string;
-  /** ラベルの右に小さく出す。無くてもよい */
-  note?: string;
+  /** 無ければラベルだけのタイルになる */
+  icon?: IconName;
+};
+
+type Tagline = {
+  /** 空なら出さない */
+  text: string;
+  /** 無ければただの文字になる */
+  href?: string;
+};
+
+const tagline: Tagline = {
+  text: "鉄火は実家🍶",
+  href: "https://tabelog.com/tokyo/A1314/A131402/13123414/",
 };
 
 export const profile = {
+  tagline,
   name: "パンダム",
   id: "rymiyamoto",
   /** 1 要素が 1 行 */
@@ -14,15 +29,11 @@ export const profile = {
   description: "パンダム（rymiyamoto）の自己紹介ページ",
 };
 
-export const buttons: Link[] = [
-  { label: "X", note: "@rymiyamoto129", href: "https://twitter.com/rymiyamoto129" },
-  { label: "GitHub", note: "rymiyamoto", href: "https://github.com/rymiyamoto" },
+export const links: Link[] = [
+  { label: "X", href: "https://x.com/rymiyamoto129", icon: "x" },
+  { label: "ブログ", href: "https://blog.pandam.dev", icon: "blog" },
+  { label: "GitHub", href: "https://github.com/rymiyamoto", icon: "github" },
 ];
-
-export const writings: { title: string; links: Link[] } = {
-  title: "書いているもの",
-  links: [{ label: "ブログ", href: "https://blog.pandam.dev" }],
-};
 
 export const hobbies: { title: string; items: string[] } = {
   title: "仕事以外では",
@@ -32,5 +43,3 @@ export const hobbies: { title: string; items: string[] } = {
     "平成のインターネットに囚われたオタクです",
   ],
 };
-
-export const more: Link[] = [{ label: "もっと詳しく", href: "https://blog.pandam.dev/about" }];

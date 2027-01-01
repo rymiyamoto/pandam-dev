@@ -1,17 +1,14 @@
 ---
 import Layout from "../components/Layout.astro";
-import LinkButtons from "../components/LinkButtons.astro";
-import LinkList from "../components/LinkList.astro";
+import LinkTiles from "../components/LinkTiles.astro";
 import Profile from "../components/Profile.astro";
 import Section from "../components/Section.astro";
 import TextList from "../components/TextList.astro";
-import { buttons, hobbies, more, profile, writings } from "../data/profile";
+import { hobbies, links, profile } from "../data/profile";
 ---
 
 <Layout title={`${profile.name} / ${profile.id}`}>
   <Profile />
-  <LinkButtons links={buttons} />
-  <Section title={writings.title}><LinkList links={writings.links} /></Section>
+  <LinkTiles links={links} />
   <Section title={hobbies.title}><TextList items={hobbies.items} /></Section>
-  <LinkList links={more} />
 </Layout>

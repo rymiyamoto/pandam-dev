@@ -1,10 +1,16 @@
 ---
 import Layout from "../components/Layout.astro";
-import LinkList from "../components/LinkList.astro";
 ---
 
 <Layout title="ページが見つかりません | pandam.dev">
   <h1>ページが見つかりません</h1>
   <p>URL が変わったか、まちがっています</p>
-  <LinkList links={[{ label: "トップへ", href: "/" }]} />
+  <p><a href="/">トップへ</a></p>
 </Layout>
+
+<style>
+  a {
+    display: inline-block;
+    padding: 8px 0;
+  }
+</style>
