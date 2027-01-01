@@ -1,0 +1,36 @@
+---
+import { getImage } from "astro:assets";
+import icon from "../assets/icon.jpeg";
+import { profile } from "../data/profile";
+import "../styles/global.css";
+
+interface Props {
+  title: string;
+}
+
+const { title } = Astro.props;
+// カードの画像は webp を読めない SNS があり、URL も絶対でないと読まれない
+const card = await getImage({ src: icon, width: 512, format: "jpeg" });
+---
+
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={profile.description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={profile.description} />
+    <meta property="og:url" content={new URL("/", Astro.site)} />
+    <meta property="og:image" content={new URL(card.src, Astro.site)} />
+    <meta name="twitter:card" content="summary" />
+    <link rel="icon" href="/favicon.ico" />
+  </head>
+  <body>
+    <main>
+      <slot />
+    </main>
+  </body>
+</html>

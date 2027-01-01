@@ -1,0 +1,47 @@
+---
+import type { Link } from "../data/profile";
+
+interface Props {
+  links: Link[];
+}
+
+const { links } = Astro.props;
+---
+
+<ul>
+  {links.map(({ label, note, href }) => (
+    <li>
+      <a href={href}>
+        {label}
+        {note && <small>{note}</small>}
+      </a>
+    </li>
+  ))}
+</ul>
+
+<style>
+  ul {
+    display: grid;
+    gap: var(--gap-item);
+    /* すぐ上のひとことと近づける */
+    margin-top: calc(var(--gap-block) - var(--gap-section));
+  }
+
+  a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 56px;
+    padding: 8px 20px;
+    border-radius: 12px;
+    background: var(--button-bg);
+    color: var(--button-text);
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  small {
+    font-size: 14px;
+    font-weight: 400;
+  }
+</style>

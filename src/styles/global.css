@@ -1,0 +1,66 @@
+:root {
+  color-scheme: light dark;
+  --bg: #fff;
+  --text: #1c1c1e;
+  --sub: #66666b;
+  --button-bg: #1c1c1e;
+  --button-text: #fff;
+
+  --page-width: 480px;
+  --page-padding: 48px 24px 64px;
+  --gap-section: 44px;
+  --gap-block: 28px;
+  --gap-item: 12px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #161618;
+    --text: #ececee;
+    --sub: #a0a0a6;
+    --button-bg: #ececee;
+    --button-text: #161618;
+  }
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, sans-serif;
+  line-height: 1.7;
+  /* iOS が横向きで文字を勝手に大きくするのを止める */
+  -webkit-text-size-adjust: 100%;
+}
+
+main {
+  display: grid;
+  gap: var(--gap-section);
+  max-width: var(--page-width);
+  margin: 0 auto;
+  padding: var(--page-padding);
+}
+
+h1 {
+  font-size: 28px;
+  line-height: 1.3;
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 4px;
+}
+
+a:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 3px;
+}

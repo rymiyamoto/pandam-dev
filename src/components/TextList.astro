@@ -1,0 +1,17 @@
+---
+interface Props {
+  items: string[];
+}
+
+const { items } = Astro.props;
+---
+
+<ul>
+  {items.map((item) => <li>{item}</li>)}
+</ul>
+
+<style>
+  li {
+    padding: 4px 0;
+  }
+</style>

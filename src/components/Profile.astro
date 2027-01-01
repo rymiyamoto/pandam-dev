@@ -1,0 +1,28 @@
+---
+import { Image } from "astro:assets";
+import icon from "../assets/icon.jpeg";
+import { profile } from "../data/profile";
+---
+
+<header>
+  <Image src={icon} alt="" width={96} height={96} densities={[2, 3]} loading="eager" />
+  <h1>{profile.name}</h1>
+  <p class="id">{profile.id}</p>
+  <div class="lead">{profile.lead.map((line) => <p>{line}</p>)}</div>
+</header>
+
+<style>
+  img {
+    display: block;
+    margin-bottom: 20px;
+    border-radius: 50%;
+  }
+
+  .id {
+    color: var(--sub);
+  }
+
+  .lead {
+    margin-top: 16px;
+  }
+</style>
