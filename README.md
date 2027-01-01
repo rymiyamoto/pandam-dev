@@ -10,9 +10,18 @@ https://pandam.dev に置く自己紹介ページ
 $ mise trust
 $ mise install
 $ pnpm install
-$ pnpm dev     # http://localhost:4321 保存するとブラウザが自動で更新される
-$ pnpm check   # 型の検査
-$ pnpm preview # http://localhost:8787 ビルドして本番と同じ形で配信する
+$ lefthook install # コミットと push の前に検査を流す
+$ pnpm dev         # http://localhost:4321 保存するとブラウザが自動で更新される
+$ pnpm preview     # http://localhost:8787 ビルドして本番と同じ形で配信する
+```
+
+CI と同じ検査は手元でも流せる
+
+```sh
+$ pnpm fmt         # 整形する（検査だけなら pnpm fmt:check）
+$ pnpm lint
+$ pnpm build       # 型の検査（pnpm typecheck）を通ってからビルドする
+$ pnpm e2e         # ビルドしたものをブラウザで確かめる
 ```
 
 スマホの実機で見るときは `pnpm dev --host` で起動し、同じ Wi-Fi のスマホで、表示された Network の URL を開く
