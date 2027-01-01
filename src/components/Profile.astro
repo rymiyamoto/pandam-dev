@@ -19,7 +19,13 @@ const { tagline, name, id, lead } = profile;
     </div>
     <Image src={icon} alt="" width={96} height={96} densities={[2, 3]} loading="eager" />
   </div>
-  {lead.length > 0 && <div class="lead">{lead.map((line) => <p>{line}</p>)}</div>}
+  {lead.length > 0 && (
+    <div class="lead">
+      {lead.map((line) => (
+        <p>{line}</p>
+      ))}
+    </div>
+  )}
 </header>
 
 <style>

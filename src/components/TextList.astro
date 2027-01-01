@@ -8,7 +8,9 @@ const { items } = Astro.props;
 
 {items.length > 0 && (
   <ul>
-    {items.map((item) => <li>{item}</li>)}
+    {items.map((item) => (
+      <li>{item}</li>
+    ))}
   </ul>
 )}
 

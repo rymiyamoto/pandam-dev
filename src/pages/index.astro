@@ -11,7 +11,13 @@ import { communities, links, privateSide, profile, publicSide } from "../data/pr
 <Layout title={`${profile.name} / ${profile.id}`}>
   <Profile />
   <LinkTiles links={links} />
-  <Section title={communities.title}><CommunityList items={communities.items} /></Section>
-  <Section title={publicSide.title}><TextList items={publicSide.items} /></Section>
-  <Section title={privateSide.title}><TextList items={privateSide.items} /></Section>
+  <Section title={communities.title}>
+    <CommunityList items={communities.items} />
+  </Section>
+  <Section title={publicSide.title}>
+    <TextList items={publicSide.items} />
+  </Section>
+  <Section title={privateSide.title}>
+    <TextList items={privateSide.items} />
+  </Section>
 </Layout>
