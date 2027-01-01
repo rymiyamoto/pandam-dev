@@ -1,6 +1,6 @@
 # pandam-dev
 
-https://pandam.dev に置く自己紹介ページ。NFC カードをかざすと `/nfc` からここに来る。
+https://pandam.dev に置く自己紹介ページ。
 
 ## 始め方
 
