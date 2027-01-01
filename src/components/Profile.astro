@@ -1,0 +1,60 @@
+---
+import { Image } from "astro:assets";
+import icon from "../assets/icon.jpeg";
+import { profile } from "../data/profile";
+
+const { tagline, name, id, lead } = profile;
+---
+
+<header>
+  <div class="top">
+    <div>
+      {tagline.text && (
+        <p class="tagline">
+          {tagline.href ? <a href={tagline.href}>{tagline.text}</a> : tagline.text}
+        </p>
+      )}
+      <h1>{name}</h1>
+      <p class="id">{id}</p>
+    </div>
+    <Image src={icon} alt="" width={96} height={96} densities={[2, 3]} loading="eager" />
+  </div>
+  {lead.length > 0 && <div class="lead">{lead.map((line) => <p>{line}</p>)}</div>}
+</header>
+
+<style>
+  .top {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 16px;
+    align-items: center;
+  }
+
+  img {
+    display: block;
+    border-radius: 20px;
+  }
+
+  .tagline {
+    margin-bottom: 4px;
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  /* 文字の位置を変えずに押せる範囲だけを広げる
+     下は名前と重ならないところまでにし、足りない分は上に足す */
+  .tagline a {
+    padding-block: 18px 6px;
+  }
+
+  .id {
+    color: var(--sub);
+    font-size: 18px;
+  }
+
+  .lead {
+    margin-top: 24px;
+    font-size: 15px;
+    text-wrap: balance;
+  }
+</style>

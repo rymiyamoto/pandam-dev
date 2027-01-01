@@ -1,0 +1,7 @@
+import Blog from "../assets/icons/blog.svg";
+import GitHub from "../assets/icons/github.svg";
+import Twitter from "../assets/icons/twitter.svg";
+
+export const icons = { twitter: Twitter, github: GitHub, blog: Blog };
+
+export type IconName = keyof typeof icons;

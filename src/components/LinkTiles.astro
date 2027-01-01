@@ -1,0 +1,63 @@
+---
+import { icons } from "../data/icons";
+import type { Link } from "../data/profile";
+
+interface Props {
+  links: Link[];
+}
+
+const { links } = Astro.props;
+---
+
+{links.length > 0 && (
+  <ul>
+    {links.map(({ label, href, icon }) => {
+      const Icon = icon && icons[icon];
+      return (
+        <li>
+          <a href={href}>
+            {Icon && <Icon width={32} height={32} aria-hidden="true" />}
+            <span>{label}</span>
+          </a>
+        </li>
+      );
+    })}
+  </ul>
+)}
+
+<style>
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--gap-item);
+    justify-content: center;
+  }
+
+  li {
+    display: grid;
+    width: calc((100% - var(--gap-item) * 2) / 3);
+  }
+
+  a {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    align-items: center;
+    justify-content: center;
+    min-height: 96px;
+    padding: 12px 8px;
+    border-radius: 20px;
+    background: var(--tile);
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.4;
+    text-align: center;
+    text-decoration: none;
+  }
+
+  /* fill の無い SVG は黒になり、ダークで見えない
+     線だけのアイコンの fill="none" は残す */
+  svg:not([fill]) {
+    fill: currentColor;
+  }
+</style>

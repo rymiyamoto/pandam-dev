@@ -1,0 +1,83 @@
+:root {
+  color-scheme: light dark;
+  --bg: #ececf0;
+  --card: #fff;
+  --tile: #f2f2f5;
+  --text: #1c1c1e;
+  --sub: #66666b;
+
+  --page-width: 480px;
+  --page-padding: 40px 24px;
+  --gap-section: 32px;
+  --gap-item: 12px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e0e10;
+    --card: #1a1a1d;
+    --tile: #2a2a2e;
+    --text: #ececee;
+    --sub: #a0a0a6;
+  }
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+body {
+  background: var(--card);
+  color: var(--text);
+  font-family: system-ui, sans-serif;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+  /* 文節で折り返し、最後の行に 1 文字だけ残るのを防ぐ
+     未対応のブラウザでは普通の折り返しになる */
+  word-break: auto-phrase;
+  text-wrap: pretty;
+  /* iOS が横向きで文字を勝手に大きくするのを止める */
+  -webkit-text-size-adjust: 100%;
+}
+
+main {
+  display: grid;
+  gap: var(--gap-section);
+  max-width: var(--page-width);
+  margin: 0 auto;
+  padding: var(--page-padding);
+}
+
+/* スマホは画面いっぱいをカードにし、広い画面では背景から浮かせる */
+@media (min-width: 600px) {
+  body {
+    background: var(--bg);
+  }
+
+  main {
+    margin: 48px auto;
+    border-radius: 28px;
+    background: var(--card);
+  }
+}
+
+h1 {
+  font-size: 28px;
+  line-height: 1.3;
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 4px;
+}
+
+a:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 3px;
+}
