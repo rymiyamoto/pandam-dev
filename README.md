@@ -13,7 +13,6 @@ $ pnpm install
 $ pnpm dev     # http://localhost:4321 保存するとブラウザが自動で更新される
 $ pnpm check   # 型の検査
 $ pnpm preview # http://localhost:8787 ビルドして本番と同じ形で配信する
-               # /nfc の転送はこちらで確かめる
 ```
 
 スマホの実機で見るときは `pnpm dev --host` で起動し、同じ Wi-Fi のスマホで、表示された Network の URL を開く
@@ -27,5 +26,4 @@ $ pnpm preview # http://localhost:8787 ビルドして本番と同じ形で配�
 | 色・余白 | `src/styles/global.css` の先頭<br>色は上がライト、下の `@media` がダーク |
 | アイコン | `src/assets/icon.jpeg` を差し替える<br>縮小はビルドがする |
 | favicon | `public/favicon.ico`<br>アイコンを替えても変わらないので、別に差し替える |
-| `/nfc` の転送先 | `public/_redirects` の `/nfc` の行の 2 番目 |
 | 404 の文言 | `src/pages/404.astro` |
