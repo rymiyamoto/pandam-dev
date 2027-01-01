@@ -9,7 +9,7 @@ export const profile = {
   name: "パンダム",
   id: "rymiyamoto",
   /** 1 要素が 1 行 */
-  lead: ["Go がメインウエポンの Web エンジニア。", "最近はフロントエンドも多めです。"],
+  lead: ["Go がメインウエポンの Web エンジニア", "最近はフロントエンドも多めです"],
   /** 検索結果や、SNS に貼ったときのカードに出る */
   description: "パンダム（rymiyamoto）の自己紹介ページ",
 };

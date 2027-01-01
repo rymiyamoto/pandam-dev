@@ -1,10 +1,10 @@
 # pandam-dev
 
-https://pandam.dev に置く自己紹介ページ。
+https://pandam.dev に置く自己紹介ページ
 
 ## 始め方
 
-[mise](https://mise.jdx.dev/) を入れて[シェルで有効にして](https://mise.jdx.dev/getting-started.html#activate-mise)から、リポジトリの最上位で実行する。
+[mise](https://mise.jdx.dev/) を入れて[シェルで有効にして](https://mise.jdx.dev/getting-started.html#activate-mise)から、リポジトリの最上位で実行する
 
 ```sh
 $ mise trust
@@ -12,19 +12,20 @@ $ mise install
 $ pnpm install
 $ pnpm dev     # http://localhost:4321 保存するとブラウザが自動で更新される
 $ pnpm check   # 型の検査
-$ pnpm preview # http://localhost:8787 ビルドして本番と同じ形で配信する。/nfc の転送はこちらで確かめる
+$ pnpm preview # http://localhost:8787 ビルドして本番と同じ形で配信する
+               # /nfc の転送はこちらで確かめる
 ```
 
-スマホの実機で見るときは `pnpm dev --host` で起動し、同じ Wi-Fi のスマホで、表示された Network の URL を開く。
+スマホの実機で見るときは `pnpm dev --host` で起動し、同じ Wi-Fi のスマホで、表示された Network の URL を開く
 
 ## どこを直すか
 
 | 変えたいもの | 場所 |
 | --- | --- |
-| 文言・リンク | `src/data/profile.ts`。足す・消す・並べ替えるは配列の行を動かすだけ |
+| 文言・リンク | `src/data/profile.ts`<br>足す・消す・並べ替えるは配列の行を動かすだけ |
 | かたまりの順番 | `src/pages/index.astro` の部品の行を入れ替える |
-| 色・余白 | `src/styles/global.css` の先頭。色は上がライト、下の `@media` がダーク |
-| アイコン | `src/assets/icon.jpeg` を差し替える。縮小はビルドがする |
-| favicon | `public/favicon.ico`。アイコンを替えても変わらないので、別に差し替える |
+| 色・余白 | `src/styles/global.css` の先頭<br>色は上がライト、下の `@media` がダーク |
+| アイコン | `src/assets/icon.jpeg` を差し替える<br>縮小はビルドがする |
+| favicon | `public/favicon.ico`<br>アイコンを替えても変わらないので、別に差し替える |
 | `/nfc` の転送先 | `public/_redirects` の `/nfc` の行の 2 番目 |
 | 404 の文言 | `src/pages/404.astro` |
