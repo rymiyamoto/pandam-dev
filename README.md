@@ -25,5 +25,6 @@ $ pnpm preview # http://localhost:8787 ビルドして本番と同じ形で配�
 | かたまりの順番 | `src/pages/index.astro` の部品の行を入れ替える |
 | 色・余白 | `src/styles/global.css` の先頭。色は上がライト、下の `@media` がダーク |
 | アイコン | `src/assets/icon.jpeg` を差し替える。縮小はビルドがする |
+| favicon | `public/favicon.ico`。アイコンを替えても変わらないので、別に差し替える |
 | `/nfc` の転送先 | `public/_redirects` の `/nfc` の行の 2 番目 |
 | 404 の文言 | `src/pages/404.astro` |
