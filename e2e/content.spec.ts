@@ -54,7 +54,7 @@ for (const [name, { title, items }] of Object.entries({ publicSide, privateSide 
   });
 }
 
-test("0 件のかたまりは見出しごと出ない", async ({ page }) => {
+test("見出しは中身のあるかたまりにだけ出る", async ({ page }) => {
   // かたまりの順番は index.astro で入れ替えるので、順は見ない
   const titles = [communities, publicSide, privateSide]
     .filter(({ items }) => items.length > 0)
