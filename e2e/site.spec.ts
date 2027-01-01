@@ -58,6 +58,21 @@ for (const path of ["/missing", "/missing/deep"]) {
   });
 }
 
+for (const { path, status } of [
+  { path: "/", status: 200 },
+  { path: "/missing", status: 404 },
+]) {
+  test(`${path} の応答にセキュリティ用のヘッダーが付く`, async ({ request }) => {
+    const response = await request.get(path);
+    expect(response.status()).toBe(status);
+    expect(response.headers()).toMatchObject({
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "strict-origin-when-cross-origin",
+      "content-security-policy": "frame-ancestors 'none'",
+    });
+  });
+}
+
 test("検索結果と SNS のカードに出るものが入っている", async ({ page, request }) => {
   await page.goto("/");
   await expect(page).toHaveTitle(/\S/u);
