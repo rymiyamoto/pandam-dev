@@ -4,12 +4,16 @@ interface Props {
 }
 
 const { title } = Astro.props;
+// 中の部品は 0 件だと何も出さないので、見出しだけが残らないようにする
+const body = (await Astro.slots.render("default")).trim();
 ---
 
-<section>
-  <h2>{title}</h2>
-  <slot />
-</section>
+{body && (
+  <section>
+    <h2>{title}</h2>
+    <Fragment set:html={body} />
+  </section>
+)}
 
 <style>
   h2 {

@@ -8,14 +8,16 @@ interface Props {
 const { links } = Astro.props;
 ---
 
-<ul>
-  {links.map(({ label, note, href }) => (
-    <li>
-      <a href={href}>{label}</a>
-      {note && <small>{note}</small>}
-    </li>
-  ))}
-</ul>
+{links.length > 0 && (
+  <ul>
+    {links.map(({ label, note, href }) => (
+      <li>
+        <a href={href}>{label}</a>
+        {note && <small>{note}</small>}
+      </li>
+    ))}
+  </ul>
+)}
 
 <style>
   a {

@@ -9,7 +9,6 @@
   --page-width: 480px;
   --page-padding: 48px 24px 64px;
   --gap-section: 44px;
-  --gap-block: 28px;
   --gap-item: 12px;
 }
 
@@ -33,6 +32,7 @@ body {
   color: var(--text);
   font-family: system-ui, sans-serif;
   line-height: 1.7;
+  overflow-wrap: anywhere;
   /* iOS が横向きで文字を勝手に大きくするのを止める */
   -webkit-text-size-adjust: 100%;
 }

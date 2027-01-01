@@ -6,9 +6,11 @@ interface Props {
 const { items } = Astro.props;
 ---
 
-<ul>
-  {items.map((item) => <li>{item}</li>)}
-</ul>
+{items.length > 0 && (
+  <ul>
+    {items.map((item) => <li>{item}</li>)}
+  </ul>
+)}
 
 <style>
   li {

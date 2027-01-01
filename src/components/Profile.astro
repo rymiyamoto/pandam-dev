@@ -8,7 +8,9 @@ import { profile } from "../data/profile";
   <Image src={icon} alt="" width={96} height={96} densities={[2, 3]} loading="eager" />
   <h1>{profile.name}</h1>
   <p class="id">{profile.id}</p>
-  <div class="lead">{profile.lead.map((line) => <p>{line}</p>)}</div>
+  {profile.lead.length > 0 && (
+    <div class="lead">{profile.lead.map((line) => <p>{line}</p>)}</div>
+  )}
 </header>
 
 <style>
