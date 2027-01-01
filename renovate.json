@@ -1,0 +1,50 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended", ":semanticCommits", ":semanticCommitTypeAll(chore)"],
+  "timezone": "Asia/Tokyo",
+  "schedule": ["* 0-12 * * 1"],
+  "labels": ["dependencies"],
+  "prConcurrentLimit": 5,
+  "prHourlyLimit": 0,
+  "minimumReleaseAge": "7 days",
+  "internalChecksFilter": "strict",
+  "osvVulnerabilityAlerts": true,
+  "vulnerabilityAlerts": {
+    "description": "pnpm-workspace.yaml の minimumReleaseAge と同じだけ待つ。待たないと pnpm が新しすぎる版を拒む",
+    "enabled": true,
+    "labels": ["dependencies", "security"],
+    "minimumReleaseAge": "2 days",
+    "schedule": ["at any time"]
+  },
+  "lockFileMaintenance": {
+    "description": "子依存の脆弱性を直すため。作り直しには公開日が無いので待たず、新しすぎる版は pnpm が拒む",
+    "enabled": true,
+    "minimumReleaseAge": null,
+    "schedule": ["* 0-12 * * 1"]
+  },
+  "packageRules": [
+    {
+      "description": "actions.lock も作り直せる Dependabot に任せる",
+      "matchManagers": ["github-actions"],
+      "enabled": false
+    },
+    {
+      "matchDatasources": ["npm"],
+      "matchUpdateTypes": ["major"],
+      "minimumReleaseAge": "14 days"
+    },
+    {
+      "matchManagers": ["npm"],
+      "matchDepTypes": ["devDependencies"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "groupName": "devDependencies (non-major)",
+      "groupSlug": "devdependencies-non-major"
+    },
+    {
+      "description": "Node.js のメジャーに合わせて承認したときだけ上げる",
+      "matchPackageNames": ["@types/node"],
+      "matchUpdateTypes": ["major"],
+      "dependencyDashboardApproval": true
+    }
+  ]
+}

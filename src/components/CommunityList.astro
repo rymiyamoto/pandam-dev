@@ -2,9 +2,9 @@
 import { Image } from "astro:assets";
 import type { Community } from "../data/profile";
 
-interface Props {
+type Props = {
   items: Community[];
-}
+};
 
 const { items } = Astro.props;
 ---

@@ -45,7 +45,11 @@ export const profile = {
 };
 
 export const links: Link[] = [
-  { label: "Twitter", href: "https://twitter.com/rymiyamoto129", icon: "twitter" },
+  {
+    label: "Twitter",
+    href: "https://twitter.com/rymiyamoto129",
+    icon: "twitter",
+  },
   { label: "ブログ", href: "https://blog.pandam.dev", icon: "blog" },
   { label: "GitHub", href: "https://github.com/rymiyamoto", icon: "github" },
 ];

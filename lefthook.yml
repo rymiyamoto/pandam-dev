@@ -1,0 +1,15 @@
+pre-commit:
+  parallel: true
+  jobs:
+    - name: 整形
+      run: pnpm exec oxfmt --check --no-error-on-unmatched-pattern {staged_files}
+    - name: lint
+      glob: "*.{ts,astro}"
+      run: pnpm exec oxlint --deny-warnings {staged_files}
+
+pre-push:
+  jobs:
+    - name: 型の検査とビルド
+      # {files} を渡さないと、ファイルを消すだけの push で飛ばされる
+      files: echo lefthook.yml
+      run: ": {files} && pnpm build"
