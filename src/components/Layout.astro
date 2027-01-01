@@ -4,9 +4,9 @@ import icon from "../assets/icon.jpeg";
 import { profile } from "../data/profile";
 import "../styles/global.css";
 
-interface Props {
+type Props = {
   title: string;
-}
+};
 
 const { title } = Astro.props;
 // カードの画像は webp を読めない SNS があり、URL も絶対でないと読まれない

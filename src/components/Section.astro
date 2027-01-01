@@ -1,12 +1,13 @@
 ---
-interface Props {
+type Props = {
   title: string;
-}
+};
 
 const { title } = Astro.props;
 // 中の部品は 0 件だと何も出さず、HTML のコメントは出力に残る
 // どちらも見出しだけが残らないようにする
-const body = (await Astro.slots.render("default"))?.replace(/<!--[\s\S]*?-->/g, "").trim();
+const html = await Astro.slots.render("default");
+const body = html?.replaceAll(/<!--[\s\S]*?-->/gu, "").trim();
 ---
 
 {body && (
