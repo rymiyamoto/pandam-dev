@@ -1,0 +1,11 @@
+# actions を上げる PR で actions.lock も作り直せるので、GitHub Actions だけを見る。ほかは renovate.json
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    commit-message:
+      prefix: ci
