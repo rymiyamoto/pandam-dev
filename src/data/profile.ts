@@ -35,9 +35,13 @@ export const profile = {
   name: "パンダム",
   id: "rymiyamoto",
   /** 1 要素が 1 行 */
-  lead: ["Go がメインウエポンの Web エンジニア", "最近はフロントエンドも多めです"],
+  lead: [
+    "ﾀｰﾏﾁに生息するしがないヲタクエンジニア🍶🍆",
+    "暇があればぶらっと何処かに出掛ける放浪癖",
+  ],
   /** 検索結果や、SNS に貼ったときのカードに出る */
-  description: "パンダム（rymiyamoto）の自己紹介ページ",
+  description:
+    "ﾀｰﾏﾁに生息し、暇があればぶらっと何処かに出掛けるヲタクエンジニア、パンダム（rymiyamoto）の自己紹介ページ",
 };
 
 export const links: Link[] = [
@@ -64,11 +68,23 @@ export const communities: { title: string; items: Community[] } = {
   ],
 };
 
-export const hobbies: { title: string; items: string[] } = {
-  title: "仕事以外では",
+type TextBlock = { title: string; items: string[] };
+
+export const publicSide: TextBlock = {
+  title: "パブリックな姿",
   items: [
-    "バイク（SR400）でぶらっと放浪します",
-    "その延長でキャンプや弾丸旅行にも行きます",
-    "平成のインターネットに囚われたオタクです",
+    "BE/FE限らずweb系触ってる",
+    "メインウエポンはgoなのだが最近FEの比率が増えてきた",
+    "DevRelっぽい活動をしてるらしいっすよ",
+    "Twitter(強い意志)が主戦場",
+  ],
+};
+
+export const privateSide: TextBlock = {
+  title: "プライベートな姿",
+  items: [
+    "平成のインターネットに囚われたオタク",
+    "SR400というバイクでぶらっと何処かに放浪する癖がある",
+    "延長線上でキャンプやら弾丸旅行など意味のわからないことをしている事がしばしば",
   ],
 };

@@ -5,12 +5,13 @@ import LinkTiles from "../components/LinkTiles.astro";
 import Profile from "../components/Profile.astro";
 import Section from "../components/Section.astro";
 import TextList from "../components/TextList.astro";
-import { communities, hobbies, links, profile } from "../data/profile";
+import { communities, links, privateSide, profile, publicSide } from "../data/profile";
 ---
 
 <Layout title={`${profile.name} / ${profile.id}`}>
   <Profile />
   <LinkTiles links={links} />
   <Section title={communities.title}><CommunityList items={communities.items} /></Section>
-  <Section title={hobbies.title}><TextList items={hobbies.items} /></Section>
+  <Section title={publicSide.title}><TextList items={publicSide.items} /></Section>
+  <Section title={privateSide.title}><TextList items={privateSide.items} /></Section>
 </Layout>
