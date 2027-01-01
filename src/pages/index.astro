@@ -1,14 +1,16 @@
 ---
+import CommunityList from "../components/CommunityList.astro";
 import Layout from "../components/Layout.astro";
 import LinkTiles from "../components/LinkTiles.astro";
 import Profile from "../components/Profile.astro";
 import Section from "../components/Section.astro";
 import TextList from "../components/TextList.astro";
-import { hobbies, links, profile } from "../data/profile";
+import { communities, hobbies, links, profile } from "../data/profile";
 ---
 
 <Layout title={`${profile.name} / ${profile.id}`}>
   <Profile />
   <LinkTiles links={links} />
+  <Section title={communities.title}><CommunityList items={communities.items} /></Section>
   <Section title={hobbies.title}><TextList items={hobbies.items} /></Section>
 </Layout>

@@ -1,0 +1,59 @@
+---
+import { Image } from "astro:assets";
+import type { Community } from "../data/profile";
+
+interface Props {
+  items: Community[];
+}
+
+const { items } = Astro.props;
+---
+
+{items.length > 0 && (
+  <ul>
+    {items.map(({ name, description, href, logo }) => (
+      <li>
+        <a href={href}>
+          {logo && <Image src={logo} alt="" width={56} height={56} densities={[2, 3]} />}
+          <div>
+            <p class="name">{name}</p>
+            <p class="description">{description}</p>
+          </div>
+        </a>
+      </li>
+    ))}
+  </ul>
+)}
+
+<style>
+  ul {
+    display: grid;
+    gap: var(--gap-item);
+    margin-top: 8px;
+  }
+
+  a {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    padding: 12px;
+    border-radius: 20px;
+    background: var(--tile);
+    line-height: 1.5;
+    text-decoration: none;
+  }
+
+  img {
+    flex-shrink: 0;
+    border-radius: 12px;
+  }
+
+  .name {
+    font-weight: 700;
+  }
+
+  .description {
+    color: var(--sub);
+    font-size: 14px;
+  }
+</style>

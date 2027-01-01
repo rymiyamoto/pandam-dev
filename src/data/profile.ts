@@ -1,3 +1,6 @@
+import type { ImageMetadata } from "astro";
+import tamachiGo from "../assets/logos/tamachi-go.png";
+import techkadan from "../assets/logos/techkadan.png";
 import type { IconName } from "./icons";
 
 export type Link = {
@@ -5,6 +8,14 @@ export type Link = {
   href: string;
   /** 無ければラベルだけのタイルになる */
   icon?: IconName;
+};
+
+export type Community = {
+  name: string;
+  description: string;
+  href: string;
+  /** 正方形の画像。無ければ文字だけになる */
+  logo?: ImageMetadata;
 };
 
 type Tagline = {
@@ -34,6 +45,24 @@ export const links: Link[] = [
   { label: "ブログ", href: "https://blog.pandam.dev", icon: "blog" },
   { label: "GitHub", href: "https://github.com/rymiyamoto", icon: "github" },
 ];
+
+export const communities: { title: string; items: Community[] } = {
+  title: "主催の一人としてやってるもの",
+  items: [
+    {
+      name: "tamachi.go",
+      description: "田町駅から半径約20kmのGoコミュニティ",
+      href: "https://tamachi-go.connpass.com",
+      logo: tamachiGo,
+    },
+    {
+      name: "tech火団",
+      description: "Webの技術やキャリアを語り、合同誌をつくるサークル",
+      href: "https://github.com/techkadan",
+      logo: techkadan,
+    },
+  ],
+};
 
 export const hobbies: { title: string; items: string[] } = {
   title: "仕事以外では",
