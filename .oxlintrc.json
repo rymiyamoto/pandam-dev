@@ -1,0 +1,43 @@
+// 新しい規則に気づけるよう、区分ごと広く有効にして、合わないものだけを理由つきで外す
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["eslint", "typescript", "unicorn", "oxc", "import", "promise", "node"],
+  "categories": {
+    "correctness": "error",
+    "suspicious": "error",
+    "pedantic": "error",
+    "perf": "error",
+    "style": "error",
+    "restriction": "error"
+  },
+  "rules": {
+    "oxc/no-optional-chaining": "off", // 古い ES を対象にするときの規則
+    "eslint/one-var": "off", // 1 行に 1 つ宣言するほうが差分が読みやすい
+    "eslint/sort-keys": "off", // キーは意味の順に並べる
+    "eslint/sort-imports": ["error", { "ignoreDeclarationSort": true }], // 宣言の並びは oxfmt の sortImports に任せる
+    "typescript/consistent-type-definitions": ["error", "type"],
+    "import/no-named-export": "off", // 名前つきの export を使う（no-default-export と相容れない）
+    "import/group-exports": "off", // export は定義のところに書く
+    "import/exports-last": "off", // 同上
+    "import/no-relative-parent-imports": "off", // パスの別名を置かず、src の中は相対パスで読む
+    "import/no-unassigned-import": ["error", { "allow": ["**/*.css"] }] // CSS は読むだけで効く
+  },
+  "overrides": [
+    {
+      // Astro の部品は PascalCase で、import が無くてもモジュールとして読まれ、最上位の await はビルドのときに動く
+      "files": ["src/**/*.astro"],
+      "rules": {
+        "unicorn/filename-case": ["error", { "cases": { "pascalCase": true, "kebabCase": true } }],
+        "import/unambiguous": "off",
+        "node/no-top-level-await": "off"
+      }
+    },
+    {
+      // Astro と Playwright の設定は default export で渡す決まり
+      "files": ["*.config.ts"],
+      "rules": { "import/no-default-export": "off" }
+    }
+  ],
+  "env": { "builtin": true },
+  "ignorePatterns": ["dist/**", ".astro/**"]
+}

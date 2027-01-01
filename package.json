@@ -6,7 +6,10 @@
     "dev": "astro dev",
     "build": "pnpm typecheck && astro build",
     "preview": "pnpm build && wrangler dev",
-    "typecheck": "astro sync && tsc --noEmit --runExternalCode"
+    "typecheck": "astro sync && tsc --noEmit --runExternalCode",
+    "lint": "oxlint --deny-warnings",
+    "fmt": "oxfmt",
+    "fmt:check": "oxfmt --check"
   },
   "packageManager": "pnpm@12.14.0",
   "dependencies": {
@@ -14,6 +17,8 @@
   },
   "devDependencies": {
     "@astrojs/ts-content-mapper": "0.2.1",
+    "oxfmt": "0.85.0",
+    "oxlint": "1.100.0",
     "typescript": "7.1.2",
     "wrangler": "4.176.0"
   }
