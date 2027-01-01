@@ -61,7 +61,7 @@ export const communities: { title: string; items: Community[] } = {
     },
     {
       name: "tech火団",
-      description: "Webの技術やキャリアを語り、合同誌をつくるサークル",
+      description: "Web系の合同誌をつくるサークル",
       href: "https://github.com/techkadan",
       logo: techkadan,
     },
@@ -73,9 +73,8 @@ type TextBlock = { title: string; items: string[] };
 export const publicSide: TextBlock = {
   title: "パブリックな姿",
   items: [
-    "BE/FE限らずweb系触ってる",
-    "メインウエポンはgoなのだが最近FEの比率が増えてきた",
-    "DevRelっぽい活動をしてるらしいっすよ",
+    "BE/FE/Infra限らずweb系触ってる",
+    "メインウエポンはgo",
     "Twitter(強い意志)が主戦場",
   ],
 };
@@ -84,7 +83,7 @@ export const privateSide: TextBlock = {
   title: "プライベートな姿",
   items: [
     "平成のインターネットに囚われたオタク",
-    "SR400というバイクでぶらっと何処かに放浪する癖がある",
-    "延長線上でキャンプやら弾丸旅行など意味のわからないことをしている事がしばしば",
+    "相棒はSR400というバイク",
+    "キャンプやら弾丸旅行やら、意味のわからない距離を走りがち",
   ],
 };
