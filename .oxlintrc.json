@@ -11,12 +11,25 @@
     "restriction": "error"
   },
   "rules": {
-    "oxc/no-optional-chaining": "off", // 古い ES を対象にするときの規則
+    // 古い ES を対象にするときの規則
+    "oxc/no-async-await": "off",
+    "oxc/no-optional-chaining": "off",
+    "oxc/no-rest-spread-properties": "off",
+
+    // 書き方の好みで、読みやすさを損なうか、ほかの規則と相容れない
+    "eslint/capitalized-comments": "off", // pnpm や iPhone で始まる日本語のコメントがある
+    "eslint/id-length": "off", // 狭い範囲の a・r・g・b のような短い名前を使う
+    "eslint/no-magic-numbers": "off", // 画面の幅や 404 は、数のまま書くほうが読める
+    "eslint/no-ternary": "off",
     "eslint/one-var": "off", // 1 行に 1 つ宣言するほうが差分が読みやすい
     "eslint/sort-keys": "off", // キーは意味の順に並べる
     "eslint/sort-imports": ["error", { "ignoreDeclarationSort": true }], // 宣言の並びは oxfmt の sortImports に任せる
+    "eslint/no-duplicate-imports": ["error", { "allowSeparateTypeImports": true }], // 型だけの import は分ける（consistent-type-specifier-style）
+    "eslint/max-statements": "off", // 1 つの流れで順に確かめる e2e を分けると読みにくくなる
+    "typescript/explicit-function-return-type": "off", // 戻り値は推論に任せる
     "typescript/consistent-type-definitions": ["error", "type"],
     "import/no-named-export": "off", // 名前つきの export を使う（no-default-export と相容れない）
+    "import/prefer-default-export": "off", // 同上
     "import/group-exports": "off", // export は定義のところに書く
     "import/exports-last": "off", // 同上
     "import/no-relative-parent-imports": "off", // パスの別名を置かず、src の中は相対パスで読む
@@ -31,6 +44,16 @@
         "import/unambiguous": "off",
         "node/no-top-level-await": "off"
       }
+    },
+    {
+      // 画面の操作と確かめは、前のものを待ってから順にする
+      "files": ["e2e/**"],
+      "rules": { "eslint/no-await-in-loop": "off" }
+    },
+    {
+      // Node で動き、CI のときだけ失敗を PR に出す
+      "files": ["playwright.config.ts"],
+      "rules": { "import/no-nodejs-modules": "off", "node/no-process-env": "off" }
     },
     {
       // Astro と Playwright の設定は default export で渡す決まり
