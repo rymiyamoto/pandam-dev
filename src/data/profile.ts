@@ -14,7 +14,7 @@ export type Community = {
   name: string;
   description: string;
   href: string;
-  /** 正方形の画像。無ければ文字だけになる */
+  /** 正方形の画像、無ければ文字だけになる */
   logo?: ImageMetadata;
 };
 

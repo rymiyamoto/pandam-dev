@@ -33,6 +33,10 @@ body {
   font-family: system-ui, sans-serif;
   line-height: 1.7;
   overflow-wrap: anywhere;
+  /* 文節で折り返し、最後の行に 1 文字だけ残るのを防ぐ
+     未対応のブラウザでは普通の折り返しになる */
+  word-break: auto-phrase;
+  text-wrap: pretty;
   /* iOS が横向きで文字を勝手に大きくするのを止める */
   -webkit-text-size-adjust: 100%;
 }
