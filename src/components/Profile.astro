@@ -41,6 +41,12 @@ const { tagline, name, id, lead } = profile;
     font-weight: 700;
   }
 
+  /* 文字の位置を変えずに押せる範囲だけを広げる
+     下は名前と重ならないところまでにし、足りない分は上に足す */
+  .tagline a {
+    padding-block: 18px 6px;
+  }
+
   .id {
     color: var(--sub);
     font-size: 18px;
