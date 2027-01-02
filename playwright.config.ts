@@ -15,7 +15,7 @@ registerHooks({
   },
 });
 
-// pnpm dev (4321) や pnpm preview (8787) を立てたままでも流せるよう、別のポートにする
+// pnpm dev (4321) や pnpm preview (8787) を立てたままでも実行できるよう、別のポートにする
 const origin = "http://127.0.0.1:4331";
 const { hostname, port } = new URL(origin);
 const inCI = Boolean(process.env["CI"]);

@@ -10,14 +10,14 @@
   "internalChecksFilter": "strict",
   "osvVulnerabilityAlerts": true,
   "vulnerabilityAlerts": {
-    "description": "pnpm-workspace.yaml の minimumReleaseAge と同じだけ待つ。待たないと pnpm が新しすぎる版を拒む",
+    "description": "pnpm-workspace.yaml の minimumReleaseAge と同じだけ待つ。待たないと pnpm が新しすぎるバージョンを拒む",
     "enabled": true,
     "labels": ["dependencies", "security"],
     "minimumReleaseAge": "2 days",
     "schedule": ["at any time"]
   },
   "lockFileMaintenance": {
-    "description": "子依存の脆弱性を直すため。作り直しには公開日が無いので待たず、新しすぎる版は pnpm が拒む",
+    "description": "子依存の脆弱性を直すため。作り直しには公開日が無いので待たず、新しすぎるバージョンは pnpm が拒む",
     "enabled": true,
     "minimumReleaseAge": null,
     "schedule": ["* 0-12 * * 1"]

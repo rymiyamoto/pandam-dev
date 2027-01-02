@@ -60,7 +60,7 @@ jobs:
           node-version-file: .node-version
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      # 型の検査も中で流れる
+      # 型の検査もこの中で実行される
       - run: pnpm build
 
   e2e:
