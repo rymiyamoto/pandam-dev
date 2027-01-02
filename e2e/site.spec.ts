@@ -81,7 +81,7 @@ test("検索結果と SNS のカードに出るものが入っている", async 
   }
   await expect(page.locator('meta[property="og:title"]')).toHaveAttribute("content", /\S/u);
   const image = await page.locator('meta[property="og:image"]').getAttribute("content");
-  // 絶対 URL でないと new URL が投げる
+  // 絶対 URL でないと new URL が例外を投げる
   const response = await request.get(new URL(image ?? "").pathname);
   expect(response.status()).toBe(200);
   expect(response.headers()["content-type"]).toBe("image/jpeg");
